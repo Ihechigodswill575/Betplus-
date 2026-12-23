@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Betplus — Sports Betting Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">B+</div>
+      <div>
+        <h1>Bet<span>plus</span></h1>
+        <p class="tagline">Play-Money Sportsbook Demo</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="balance-box">
+        <span class="label">Balance</span>
+        <strong id="balanceAmount">$1,000.00</strong>
+        <button id="resetBalanceBtn" class="btn-ghost" title="Reset play money">Reset</button>
+      </div>
+      <button id="myBetsBtn" class="btn-outline">
+        My Bets <span id="myBetsCount" class="pill">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="container">
+    <!-- Left / Main Feed -->
+    <section class="feed-section">
+      <div class="controls-bar">
+        <div class="tabs" id="sportTabs">
+          <button class="tab active" data-sport="All">All Sports</button>
+          <button class="tab" data-sport="Football">Football</button>
+          <button class="tab" data-sport="Basketball">Basketball</button>
+          <button class="tab" data-sport="Tennis">Tennis</button>
+        </div>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search team or league..."
+        />
+      </div>
+
+      <div id="matchesList" class="matches-grid">
+        <!-- Loaded dynamically from matches.json -->
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Bet Slip -->
+    <aside class="betslip">
+      <div class="betslip-header">
+        <h2>Bet Slip <span id="slipCount" class="pill">0</span></h2>
+        <button id="clearSlipBtn" class="btn-ghost">Clear</button>
+      </div>
+
+      <div class="slip-mode">
+        <button id="modeSingleBtn" class="mode-btn active">Single</button>
+        <button id="modeParlayBtn" class="mode-btn">Parlay</button>
+      </div>
+
+      <div id="slipItems" class="slip-items">
+        <p class="empty-state">Click any odds button to add a selection.</p>
+      </div>
+
+      <div class="slip-summary">
+        <div class="stake-row">
+          <label for="stakeInput">Stake ($)</label>
+          <input type="number" id="stakeInput" min="1" step="1" value="25" />
+        </div>
+
+        <div class="summary-line">
+          <span>Total Odds</span>
+          <strong id="totalOdds">1.00</strong>
+        </div>
+        <div class="summary-line">
+          <span>Potential Return</span>
+          <strong id="potentialReturn" class="highlight">$0.00</strong>
+        </div>
+
+        <button id="placeBetBtn" class="btn-primary" disabled>
+          Place Bet
+        </button>
+        <p id="slipMessage" class="slip-message"></p>
+      </div>
+
+      <p class="disclaimer">
+        Demo only. No real money is wagered or won on Betplus.
+      </p>
+    </aside>
+  </main>
+
+  <!-- My Bets Modal -->
+  <div id="myBetsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>My Bets</h2>
+        <button id="closeModalBtn" class="btn-ghost">&times;</button>
+      </div>
+      <div id="myBetsList" class="modal-body">
+        <p class="empty-state">No bets placed yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
